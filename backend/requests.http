@@ -1,0 +1,66 @@
+# Archivo de consultas para la extensión REST Client (humao.rest-client).
+#
+# Cómo usarlo:
+#   1. Instala la extensión REST Client (Cursor te la sugerirá al abrir el proyecto).
+#   2. Arranca el backend:   yarn dev
+#   3. Pulsa "Send Request" sobre cada GET para lanzarlo.
+#
+# Cada petición se separa por tres almohadillas ###.
+# Las @variables se pueden reutilizar debajo.
+
+@baseUrl = http://localhost:3000
+
+### 1) Raíz — prueba de vida
+GET {{baseUrl}}/
+
+### 2) Ping
+GET {{baseUrl}}/ping
+Accept: application/json
+
+### 3) Último bloque (resumen: { number, block })
+GET {{baseUrl}}/latestBlock
+Accept: application/json
+
+### ----------------------------------------------------------
+### Rutas principales del proyecto
+### ----------------------------------------------------------
+
+### 4) getBlock — bloque por número (con transacciones expandidas)
+GET {{baseUrl}}/getBlock/18000000
+Accept: application/json
+
+### 5) getBlock — último bloque usando la palabra clave "latest"
+GET {{baseUrl}}/getBlock/latest
+Accept: application/json
+
+### 6) getTx — transacción por hash
+# Este hash es real y debería seguir funcionando. Si quieres otro, copia
+# cualquier transactions[i].hash de la respuesta de /latestBlock.
+@txHash = 0xeda5c9aa795d7a9a8a9d5fc1a4135b9345edf7aadd0cbf68586952818a61a903
+GET {{baseUrl}}/getTx/{{txHash}}
+Accept: application/json
+
+### 7) getBalance — balance de una cuenta (Vitalik, address pública y estable)
+@address = 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045
+GET {{baseUrl}}/getBalance/{{address}}
+Accept: application/json
+
+### ----------------------------------------------------------
+### Casos de error (400 / 404) para verificar validaciones
+### ----------------------------------------------------------
+
+### 8) getBlock con número inválido → 400
+GET {{baseUrl}}/getBlock/abc
+Accept: application/json
+
+### 9) getTx con hash mal formado → 400
+GET {{baseUrl}}/getTx/0x1234
+Accept: application/json
+
+### 10) getBalance con address inválida → 400
+GET {{baseUrl}}/getBalance/no-es-una-address
+Accept: application/json
+
+### 11) getTx con hash bien formado pero inexistente → 404
+GET {{baseUrl}}/getTx/0x0000000000000000000000000000000000000000000000000000000000000000
+Accept: application/json

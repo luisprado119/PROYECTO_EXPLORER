@@ -1,0 +1,280 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f6fa;
+  color: #1a1a2e;
+}
+
+a {
+  color: #3557ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.95em;
+  word-break: break-all;
+}
+
+.app-header {
+  background: #1a1a2e;
+  color: white;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.app-header-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-brand {
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.app-brand:hover {
+  text-decoration: none;
+}
+
+.app-search-form {
+  display: flex;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.app-search {
+  flex: 1;
+  padding: 0.55rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #2a2a4a;
+  color: white;
+  font-size: 1rem;
+  min-width: 200px;
+}
+
+.app-search::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.app-search:focus {
+  outline: 2px solid #3557ff;
+  outline-offset: 1px;
+}
+
+.app-search[aria-invalid='true'] {
+  border-color: #ff6b6b;
+  outline-color: #ff6b6b;
+}
+
+.app-search-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  border: none;
+  background: #3557ff;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.app-search-btn:hover {
+  background: #2846d4;
+}
+
+.app-search-btn:active {
+  background: #1f3aae;
+}
+
+.app-search-error {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  background: rgba(255, 107, 107, 0.15);
+  color: #ffd2d2;
+  border-left: 3px solid #ff6b6b;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.app-main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.app-main section {
+  background: white;
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.app-main h2 {
+  margin-top: 0;
+}
+
+.state {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.state-loading {
+  background: #eef1ff;
+  color: #2846d4;
+  border-left: 3px solid #3557ff;
+}
+
+.state-error {
+  background: #ffefef;
+  color: #9c1c1c;
+  border-left: 3px solid #e04848;
+}
+
+.json-box {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  background: #0f1020;
+  color: #e6e8ff;
+  border-radius: 8px;
+  max-height: 70vh;
+  overflow: auto;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.view {
+  margin-top: 1rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.data-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #444;
+  padding: 0.55rem 1rem 0.55rem 0;
+  vertical-align: top;
+  width: 150px;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.55rem 0;
+  vertical-align: top;
+  word-break: break-all;
+  font-size: 0.95rem;
+}
+
+.data-table tr + tr th,
+.data-table tr + tr td {
+  border-top: 1px solid #ececf1;
+}
+
+.mono {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.9rem;
+}
+
+.muted {
+  color: #777;
+  font-weight: 400;
+}
+
+/* Enlaces internos dentro de celdas monoespaciadas: discretos hasta hover. */
+.link-mono {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  color: #243b8c;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(53, 87, 255, 0.35);
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.link-mono:hover {
+  color: #3557ff;
+  border-bottom-color: #3557ff;
+  text-decoration: none;
+}
+
+.tx-preview {
+  margin-top: 2rem;
+}
+
+.tx-preview h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #333;
+}
+
+.tx-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #ececf1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tx-list li {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.88rem;
+  word-break: break-all;
+}
+
+.tx-list li + li {
+  border-top: 1px solid #f0f0f5;
+}
+
+.tx-list li:nth-child(even) {
+  background: #fafbff;
+}
+
+.json-details {
+  margin-top: 1.5rem;
+}
+
+.json-details summary {
+  cursor: pointer;
+  color: #3557ff;
+  font-size: 0.9rem;
+  user-select: none;
+  padding: 0.3rem 0;
+}
+
+.json-details summary:hover {
+  text-decoration: underline;
+}
+
+.json-details[open] summary {
+  margin-bottom: 0.5rem;
+}
